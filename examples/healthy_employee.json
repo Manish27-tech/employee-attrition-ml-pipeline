@@ -1,0 +1,16 @@
+{
+  "age": 38,
+  "monthly_income": 12500,
+  "tenure_years": 9.0,
+  "job_satisfaction": 4,
+  "work_life_balance": 4,
+  "overtime": "No",
+  "distance_from_home": 8,
+  "num_promotions": 3,
+  "training_hours": 60,
+  "department": "Engineering",
+  "job_role": "Manager",
+  "education": "Master",
+  "stock_options": 2,
+  "remote_ratio": 25
+}
