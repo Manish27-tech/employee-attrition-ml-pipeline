@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>People / Signal — Attrition Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">P/S</span>
+        PEOPLE <b>/</b> SIGNAL
+      </a>
+      <div class="top-meta">
+        <span class="pill">attrition intelligence</span>
+        <span id="model-name" class="muted">loading model…</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">tabular ML · risk bands · permutation drivers</p>
+          <h1>See who is about<br />to <em>walk out.</em></h1>
+          <p class="lede">
+            Score an employee profile against four classical classifiers trained on a
+            deterministic HR dataset. Every score ships with a calibrated risk band,
+            profile flags and the feature families that moved the model.
+          </p>
+          <div id="metrics" class="metrics" aria-live="polite"></div>
+        </div>
+        <aside class="hero-card">
+          <span class="card-label">Reference run</span>
+          <div class="hero-number"><span id="hero-auc">—</span><small>ROC AUC</small></div>
+          <p class="card-note">
+            Holdout evaluation on 400 held-out employees. Synthetic data — a pipeline
+            benchmark, not a claim about real-world attrition.
+          </p>
+          <div class="risk-key">
+            <span><i class="dot low"></i>low</span>
+            <span><i class="dot moderate"></i>moderate</span>
+            <span><i class="dot high"></i>high</span>
+            <span><i class="dot critical"></i>critical</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="workspace">
+        <section class="panel form-panel">
+          <div class="panel-head">
+            <h2>Employee profile</h2>
+            <span class="status"><i></i> ready</span>
+          </div>
+
+          <form id="profile-form">
+            <fieldset>
+              <legend>Profile</legend>
+              <div class="field-grid">
+                <label>Age <input name="age" type="number" min="18" max="70" value="34" required /></label>
+                <label>Department
+                  <select name="department">
+                    <option>Engineering</option>
+                    <option>Sales</option>
+                    <option>Support</option>
+                    <option>Operations</option>
+                    <option>HR</option>
+                  </select>
+                </label>
+                <label>Job role
+                  <select name="job_role">
+                    <option>Analyst</option>
+                    <option>Manager</option>
+                    <option>Engineer</option>
+                    <option>Specialist</option>
+                    <option>Coordinator</option>
+                  </select>
+                </label>
+                <label>Education
+                  <select name="education">
+                    <option>High School</option>
+                    <option>Bachelor</option>
+                    <option>Master</option>
+                    <option>PhD</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Compensation &amp; growth</legend>
+              <div class="field-grid">
+                <label>Monthly income <span class="unit">USD</span>
+                  <input name="monthly_income" type="number" min="1000" max="30000" step="50" value="5200" required />
+                </label>
+                <label>Stock options
+                  <select name="stock_options">
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                  </select>
+                </label>
+                <label>Promotions received
+                  <input name="num_promotions" type="number" min="0" max="10" value="1" required />
+                </label>
+                <label>Training hours <span class="unit">last year</span>
+                  <input name="training_hours" type="number" min="0" max="200" step="1" value="28" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Wellbeing</legend>
+              <div class="field-grid">
+                <label>Job satisfaction
+                  <select name="job_satisfaction">
+                    <option value="1">1 · low</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4 · high</option>
+                  </select>
+                </label>
+                <label>Work-life balance
+                  <select name="work_life_balance">
+                    <option value="1">1 · poor</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4 · excellent</option>
+                  </select>
+                </label>
+                <label>Overtime
+                  <select name="overtime">
+                    <option>No</option>
+                    <option>Yes</option>
+                  </select>
+                </label>
+                <label>Remote ratio <span class="unit">%</span>
+                  <input name="remote_ratio" type="number" min="0" max="100" step="10" value="25" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Tenure &amp; commute</legend>
+              <div class="field-grid">
+                <label>Tenure <span class="unit">years</span>
+                  <input name="tenure_years" type="number" min="0" max="40" step="0.5" value="3.5" required />
+                </label>
+                <label>Distance from home <span class="unit">km</span>
+                  <input name="distance_from_home" type="number" min="0" max="100" step="0.5" value="18" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-foot">
+              <button type="button" id="example-button" class="ghost">Load example</button>
+              <button type="submit" id="score-button" class="primary">Score profile <span>→</span></button>
+            </div>
+            <div id="error" class="error hidden" role="alert"></div>
+          </form>
+        </section>
+
+        <section id="result-panel" class="panel result-panel" aria-live="polite">
+          <div class="panel-head">
+            <h2>Risk readout</h2>
+            <span id="verdict-pill" class="verdict-pill neutral">awaiting input</span>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="empty-ring"></div>
+            <p>Score a profile to generate<br />a probability, risk band and driver list.</p>
+          </div>
+
+          <div id="result" class="result hidden">
+            <div class="score-row">
+              <div id="score-ring" class="score-ring" style="--p: 0">
+                <div class="score-inner">
+                  <span id="score-value">0%</span>
+                  <small>attrition risk</small>
+                </div>
+              </div>
+              <div class="score-copy">
+                <span id="risk-band" class="band-pill">low</span>
+                <h3 id="verdict">Retention likely</h3>
+                <p id="confidence" class="muted small"></p>
+                <p class="muted small">Decision threshold: <b id="threshold">0.50</b></p>
+              </div>
+            </div>
+
+            <div class="readout-block">
+              <h4>Profile flags</h4>
+              <div id="flags" class="flag-list"></div>
+            </div>
+
+            <div class="readout-block">
+              <h4>Top model drivers</h4>
+              <ol id="drivers" class="driver-list"></ol>
+            </div>
+
+            <div class="readout-block">
+              <h4>Session notes</h4>
+              <ul class="notes">
+                <li>Risk bands: low &lt; 25%, moderate &lt; 50%, high &lt; 75%, critical ≥ 75%.</li>
+                <li>Drivers are global permutation importances, not individual explanations.</li>
+                <li>Use as a screening aid, never as an automated employment decision.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel examples-panel">
+        <div class="panel-head">
+          <h2>Reference profiles</h2>
+          <span class="muted small">held-out employees · click to load</span>
+        </div>
+        <div id="examples" class="examples"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>people / signal · synthetic HR benchmark</span>
+      <span>FastAPI · scikit-learn · deterministic data</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
