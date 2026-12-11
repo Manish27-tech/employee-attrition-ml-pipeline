@@ -1,0 +1,16 @@
+{
+  "age": 26,
+  "monthly_income": 3200,
+  "tenure_years": 1.0,
+  "job_satisfaction": 1,
+  "work_life_balance": 1,
+  "overtime": "Yes",
+  "distance_from_home": 42,
+  "num_promotions": 0,
+  "training_hours": 4,
+  "department": "Support",
+  "job_role": "Coordinator",
+  "education": "Bachelor",
+  "stock_options": 0,
+  "remote_ratio": 100
+}
